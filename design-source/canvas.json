@@ -1,0 +1,427 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AgBuildings.dc.html": {
+      "expand": "fill",
+      "h": 7600,
+      "is_interactive": true,
+      "title": "Ag Buildings & Shelters (desktop, fluid)",
+      "w": 1440,
+      "x": 7160,
+      "y": 0
+    },
+    "BuildsPackages.dc.html": {
+      "expand": "fill",
+      "h": 5600,
+      "is_interactive": true,
+      "title": "Builds & Packages hub (desktop, fluid)",
+      "w": 1440,
+      "x": 11720,
+      "y": 0
+    },
+    "Contact.dc.html": {
+      "expand": "fill",
+      "h": 2900,
+      "is_interactive": true,
+      "title": "Contact (desktop, fluid)",
+      "w": 1440,
+      "x": 4120,
+      "y": 0
+    },
+    "Decks.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "title": "Decks (desktop, fluid)",
+      "w": 1440,
+      "x": 10200,
+      "y": 0
+    },
+    "Departments.dc.html": {
+      "expand": "fill",
+      "h": 6600,
+      "is_interactive": true,
+      "title": "Departments & Services (desktop, fluid)",
+      "w": 1440,
+      "x": 2600,
+      "y": 0
+    },
+    "Garage.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "title": "Garage Packages (desktop, fluid)",
+      "w": 1440,
+      "x": 8680,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 7400,
+      "is_interactive": true,
+      "title": "Homepage (desktop, fluid)",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Planner.dc.html": {
+      "h": 1100,
+      "is_interactive": true,
+      "title": "Garage & Ag planner (reuse on Garage and Ag pages)",
+      "w": 1440,
+      "x": 5640,
+      "y": 0
+    },
+    "SEO-Spec.dc.html": {
+      "h": 4600,
+      "title": "SEO / AEO / schema spec for developer",
+      "w": 1000,
+      "x": 1520,
+      "y": 0
+    },
+    "Flooring.dc.html": {
+      "expand": "fill",
+      "h": 5600,
+      "is_interactive": true,
+      "title": "Flooring (desktop, fluid)",
+      "w": 1440,
+      "x": 13240,
+      "y": 0
+    },
+    "Careers.dc.html": {
+      "expand": "fill",
+      "h": 6400,
+      "is_interactive": true,
+      "title": "Careers (desktop, fluid)",
+      "w": 1440,
+      "x": 14760,
+      "y": 0
+    },
+    "Commercial.dc.html": {
+      "expand": "fill",
+      "h": 7000,
+      "is_interactive": true,
+      "title": "Commercial Builds (desktop, fluid)",
+      "w": 1440,
+      "x": 16280,
+      "y": 0
+    },
+    "Paint.dc.html": {
+      "expand": "fill",
+      "h": 6400,
+      "is_interactive": true,
+      "title": "Paint, Mixing & Colour Matching (desktop, fluid)",
+      "w": 1440,
+      "x": 17800,
+      "y": 0
+    },
+    "KeyCutting.dc.html": {
+      "expand": "fill",
+      "h": 4000,
+      "is_interactive": true,
+      "title": "Key Cutting & Rekeying (desktop, fluid)",
+      "w": 1440,
+      "x": 19320,
+      "y": 0
+    },
+    "Financing.dc.html": {
+      "expand": "fill",
+      "h": 4600,
+      "is_interactive": true,
+      "title": "Financing (desktop, fluid)",
+      "w": 1440,
+      "x": 20840,
+      "y": 0
+    },
+    "Fences.dc.html": {
+      "expand": "fill",
+      "h": 6600,
+      "is_interactive": true,
+      "title": "Fences (desktop, fluid)",
+      "w": 1440,
+      "x": 22360,
+      "y": 0
+    },
+    "About.dc.html": {
+      "expand": "fill",
+      "h": 7200,
+      "is_interactive": true,
+      "title": "About (desktop, fluid)",
+      "w": 1440,
+      "x": 23880,
+      "y": 0
+    },
+    "RequestQuote.dc.html": {
+      "expand": "fill",
+      "h": 4400,
+      "is_interactive": true,
+      "title": "Request a Quote: all quote forms (desktop, fluid)",
+      "w": 1440,
+      "x": 25400,
+      "y": 0
+    },
+    "FarmBuildings.dc.html": {
+      "expand": "fill",
+      "h": 7400,
+      "is_interactive": true,
+      "title": "Farm Buildings (desktop, fluid)",
+      "w": 1440,
+      "x": 26920,
+      "y": 0
+    },
+    "GardenSheds.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Garden Sheds (desktop, fluid)",
+      "w": 1440,
+      "x": 28440,
+      "y": 0
+    },
+    "RoofTrusses.dc.html": {
+      "expand": "fill",
+      "h": 4800,
+      "is_interactive": true,
+      "title": "Roof Trusses (desktop, fluid)",
+      "w": 1440,
+      "x": 29960,
+      "y": 0
+    },
+    "HomeCottage.dc.html": {
+      "expand": "fill",
+      "h": 5600,
+      "is_interactive": true,
+      "title": "Home & Cottage Builds (desktop, fluid)",
+      "w": 1440,
+      "x": 31480,
+      "y": 0
+    },
+    "Delivery.dc.html": {
+      "expand": "fill",
+      "h": 4800,
+      "is_interactive": true,
+      "title": "Delivery (desktop, fluid)",
+      "w": 1440,
+      "x": 33000,
+      "y": 0
+    },
+    "CurbsidePickup.dc.html": {
+      "expand": "fill",
+      "h": 3800,
+      "is_interactive": true,
+      "title": "Curbside Pickup (desktop, fluid)",
+      "w": 1440,
+      "x": 34520,
+      "y": 0
+    },
+    "Installation.dc.html": {
+      "expand": "fill",
+      "h": 5600,
+      "is_interactive": true,
+      "title": "Installation (desktop, fluid)",
+      "w": 1440,
+      "x": 36040,
+      "y": 0
+    },
+    "BuildingMaterials.dc.html": {
+      "expand": "fill",
+      "h": 5400,
+      "is_interactive": true,
+      "title": "Building Materials (desktop, fluid)",
+      "w": 1440,
+      "x": 37560,
+      "y": 0
+    },
+    "HardwareFasteners.dc.html": {
+      "expand": "fill",
+      "h": 5400,
+      "is_interactive": true,
+      "title": "Hardware & Fasteners (desktop, fluid)",
+      "w": 1440,
+      "x": 39080,
+      "y": 0
+    },
+    "Tools.dc.html": {
+      "expand": "fill",
+      "h": 5000,
+      "is_interactive": true,
+      "title": "Tools (desktop, fluid)",
+      "w": 1440,
+      "x": 40600,
+      "y": 0
+    },
+    "ElectricalLighting.dc.html": {
+      "expand": "fill",
+      "h": 5600,
+      "is_interactive": true,
+      "title": "Electrical & Lighting (desktop, fluid)",
+      "w": 1440,
+      "x": 42120,
+      "y": 0
+    },
+    "PlumbingHeating.dc.html": {
+      "expand": "fill",
+      "h": 4800,
+      "is_interactive": true,
+      "title": "Plumbing & Heating (desktop, fluid)",
+      "w": 1440,
+      "x": 43640,
+      "y": 0
+    },
+    "Bath.dc.html": {
+      "expand": "fill",
+      "h": 5600,
+      "is_interactive": true,
+      "title": "Bath (desktop, fluid)",
+      "w": 1440,
+      "x": 45160,
+      "y": 0
+    },
+    "Kitchen.dc.html": {
+      "expand": "fill",
+      "h": 5400,
+      "is_interactive": true,
+      "title": "Kitchen (desktop, fluid)",
+      "w": 1440,
+      "x": 46680,
+      "y": 0
+    },
+    "WindowsDoors.dc.html": {
+      "expand": "fill",
+      "h": 5800,
+      "is_interactive": true,
+      "title": "Windows & Doors (desktop, fluid)",
+      "w": 1440,
+      "x": 48200,
+      "y": 0
+    },
+    "MouldingTrim.dc.html": {
+      "expand": "fill",
+      "h": 4800,
+      "is_interactive": true,
+      "title": "Moulding, Trim & Interior Finishes (desktop, fluid)",
+      "w": 1440,
+      "x": 49720,
+      "y": 0
+    },
+    "OutdoorLawnGarden.dc.html": {
+      "expand": "fill",
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Outdoor, Lawn & Garden (desktop, fluid)",
+      "w": 1440,
+      "x": 51240,
+      "y": 0
+    },
+    "StorageCleaning.dc.html": {
+      "expand": "fill",
+      "h": 4600,
+      "is_interactive": true,
+      "title": "Storage, Organization & Cleaning (desktop, fluid)",
+      "w": 1440,
+      "x": 52760,
+      "y": 0
+    },
+    "FlyersPromos.dc.html": {
+      "expand": "fill",
+      "h": 4600,
+      "is_interactive": true,
+      "title": "Flyers & Promos (desktop, fluid)",
+      "w": 1440,
+      "x": 54280,
+      "y": 0
+    },
+    "ClearanceCentre.dc.html": {
+      "expand": "fill",
+      "h": 5000,
+      "is_interactive": true,
+      "title": "Clearance Centre (desktop, fluid)",
+      "w": 1440,
+      "x": 55800,
+      "y": 0
+    },
+    "CustomerFeedback.dc.html": {
+      "expand": "fill",
+      "h": 2900,
+      "is_interactive": true,
+      "title": "Customer Feedback (desktop, fluid)",
+      "w": 1440,
+      "x": 57320,
+      "y": 0
+    },
+    "Policies.dc.html": {
+      "expand": "fill",
+      "h": 3600,
+      "is_interactive": true,
+      "title": "Policies (desktop, fluid)",
+      "w": 1440,
+      "x": 58840,
+      "y": 0
+    },
+    "ApplyNow.dc.html": {
+      "expand": "fill",
+      "h": 5600,
+      "is_interactive": true,
+      "title": "Apply Now / Job Openings (desktop, fluid)",
+      "w": 1440,
+      "x": 60360,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-30T20:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "file": "Main.dc.html",
+    "view": "focused"
+  },
+  "notes": {},
+  "order": [
+    "Main.dc.html",
+    "SEO-Spec.dc.html",
+    "Departments.dc.html",
+    "Contact.dc.html",
+    "Planner.dc.html",
+    "AgBuildings.dc.html",
+    "Garage.dc.html",
+    "Decks.dc.html",
+    "BuildsPackages.dc.html",
+    "Flooring.dc.html",
+    "Careers.dc.html",
+    "Commercial.dc.html",
+    "Paint.dc.html",
+    "KeyCutting.dc.html",
+    "Financing.dc.html",
+    "Fences.dc.html",
+    "About.dc.html",
+    "RequestQuote.dc.html",
+    "FarmBuildings.dc.html",
+    "GardenSheds.dc.html",
+    "RoofTrusses.dc.html",
+    "HomeCottage.dc.html",
+    "Delivery.dc.html",
+    "CurbsidePickup.dc.html",
+    "Installation.dc.html",
+    "BuildingMaterials.dc.html",
+    "HardwareFasteners.dc.html",
+    "Tools.dc.html",
+    "ElectricalLighting.dc.html",
+    "PlumbingHeating.dc.html",
+    "Bath.dc.html",
+    "Kitchen.dc.html",
+    "WindowsDoors.dc.html",
+    "MouldingTrim.dc.html",
+    "OutdoorLawnGarden.dc.html",
+    "StorageCleaning.dc.html",
+    "FlyersPromos.dc.html",
+    "ClearanceCentre.dc.html",
+    "CustomerFeedback.dc.html",
+    "Policies.dc.html",
+    "ApplyNow.dc.html"
+  ],
+  "pages": [],
+  "title": "Warman Home Centre — Homepage Revamp"
+}

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Garage and Ag Building planner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#005BAA}a:hover{color:#003f78}
+h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;margin:0}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+h1,h2,h3{text-wrap:balance}
+.svc:hover{box-shadow:0 0 0 2px #005BAA}
+@media (max-width:900px){.hide-sm{display:none!important}.hero-h1{font-size:30px!important}.hero-panel{clip-path:none!important;margin-left:-24px!important;padding:40px 24px!important;flex:1 1 auto!important}.swipe-sm{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.swipe-sm>*{flex:0 0 78%;scroll-snap-align:start}.foot-links a{padding:4px 0}}
+@media (min-width:901px){.show-sm{display:none!important}}
+</style>
+</helmet>
+<div style="font-family:'Poppins',system-ui,sans-serif;color:#000;background:#fff;min-width:320px">
+<!-- LEAD FUNNEL -->
+<section id="plan" aria-labelledby="plan-h" style="background:#005BAA;color:#fff;padding:88px 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:40px">
+    <div style="flex:1 1 340px;display:flex;flex-direction:column;gap:16px">
+      <span style="color:#FFDD00;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px">Garage &amp; Ag Building planner</span>
+      <h2 id="plan-h" style="font-size:40px;text-transform:uppercase;line-height:1.1">See a starting price in 30 seconds</h2>
+      <p style="margin:0;font-size:17px;line-height:1.6">Pick your project and size. Then send it to our team for a free, detailed quote built for your site.</p>
+      <ol style="margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+        <li style="display:flex;gap:14px;align-items:flex-start"><span style="flex:0 0 34px;height:34px;background:#FFDD00;color:#000;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:50%">1</span><span style="line-height:1.5"><strong>Tell us your project.</strong> Size, doors, siding, location.</span></li>
+        <li style="display:flex;gap:14px;align-items:flex-start"><span style="flex:0 0 34px;height:34px;background:#FFDD00;color:#000;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:50%">2</span><span style="line-height:1.5"><strong>An expert builds your quote.</strong> We'll call to go over options.</span></li>
+        <li style="display:flex;gap:14px;align-items:flex-start"><span style="flex:0 0 34px;height:34px;background:#FFDD00;color:#000;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:50%">3</span><span style="line-height:1.5"><strong>Build it your way.</strong> DIY with delivery, or let our contractors handle it.</span></li>
+      </ol>
+      <p style="margin: 8px 0 0; font-size: 21px">Rather talk it through? <a href="tel:+13069334950" style="color:#FFDD00;font-weight:700">Call 306-933-4950</a></p>
+    </div>
+
+    <div style="flex:1.4 1 480px;background:#fff;color:#000;border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:22px;box-sizing:border-box">
+      <div role="group" aria-label="Choose a project" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-bottom:2px solid #dfe3e8">
+        <button type="button" onClick="{{ pickGarage }}" aria-pressed="{{ isGarage }}" style="{{ garageTab }}">Garage package</button>
+        <button type="button" onClick="{{ pickAg }}" aria-pressed="{{ isAg }}" style="{{ agTab }}">Ag building</button>
+      </div>
+
+      <div style="{{ garagePanel }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-weight:600">1. Garage size (W x L)</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ gSizes }}" as="s" hint-placeholder-count="10">
+                <button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" style="{{ s.style }}">{{ s.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-weight:600">2. What should we quote?</span>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+              <sc-for list="{{ gLevels }}" as="l" hint-placeholder-count="4">
+                <button type="button" onClick="{{ l.pick }}" aria-pressed="{{ l.pressed }}" style="{{ l.style }}">{{ l.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:#f3f5f7;border-left:0;border-radius:6px;padding:20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:14px;color:#5a6067">{{ gSummary }}</span>
+              <strong style="font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:34px;color:#005BAA">{{ gPrice }}</strong>
+              <span style="font-size:12px;color:#5a6067">Starting price. Plus delivery and taxes; varies by location.</span>
+            </div>
+          </div>
+          <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{ sendQuote }}" style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #dfe3e8;padding-top:20px">
+              <span style="font-weight:600">3. Where should we send your free quote?</span>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500">Full name<input required="" autocomplete="name" style="height:46px;border:1px solid #9aa1a9;border-radius:4px;padding:0 12px;font-size:16px"></label>
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500">Phone<input required="" type="tel" autocomplete="tel" style="height:46px;border:1px solid #9aa1a9;border-radius:4px;padding:0 12px;font-size:16px"></label>
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500">Email<input required="" type="email" autocomplete="email" style="height:46px;border:1px solid #9aa1a9;border-radius:4px;padding:0 12px;font-size:16px"></label>
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500">Town or RM<input required="" autocomplete="address-level2" style="height:46px;border:1px solid #9aa1a9;border-radius:4px;padding:0 12px;font-size:16px"></label>
+              </div>
+              <button type="submit" style="min-height:54px;background:#FFDD00;color:#000;border:0;border-radius:4px;font-weight:700;font-size:17px">Get my free garage quote</button>
+              <span style="font-size:13px;color:#5a6067">An expert will call you within 1–2 business days. Want to add doors, siding and more? <a href="https://www.warmanhomecentre.com/garage-package-quote/?size=14x22&amp;level=Materials%20only">Use the detailed form</a>.</span>
+            </form>
+          </sc-if>
+          <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="background:#005BAA;color:#fff;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:6px">
+              <strong style="font-size:18px;color:#FFDD00">Thanks! Your request is in.</strong>
+              <span style="line-height:1.5">We've got your {{ sentSummary }}. One of our experts will call you to go over the details. Can't wait? <a href="tel:+13069334950" style="color:#FFDD00;font-weight:700">Call 306-933-4950</a></span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="{{ agPanel }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-weight:600">1. Building type</span>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+              <sc-for list="{{ aTypes }}" as="t" hint-placeholder-count="4">
+                <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="{{ t.style }}">{{ t.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="{{ cattlePanel }}">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span style="font-weight:600">2. Size (W x L)</span>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <sc-for list="{{ cSizes }}" as="s" hint-placeholder-count="4">
+                  <button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" style="{{ s.style }}">{{ s.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <p style="margin:0;line-height:1.6;color:#33383d">{{ aBlurb }}</p>
+          <div style="background:#f3f5f7;border-radius:6px;padding:20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:14px;color:#5a6067">{{ aSummary }}</span>
+              <strong style="font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:34px;color:#005BAA">{{ aPrice }}</strong>
+              <span style="font-size:12px;color:#5a6067">Materials &amp; labour. Plus delivery and taxes.</span>
+            </div>
+          </div>
+          <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{ sendQuote }}" style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #dfe3e8;padding-top:20px">
+              <span style="font-weight:600">3. Where should we send your free quote?</span>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500">Full name<input required="" autocomplete="name" style="height:46px;border:1px solid #9aa1a9;border-radius:4px;padding:0 12px;font-size:16px"></label>
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500">Phone<input required="" type="tel" autocomplete="tel" style="height:46px;border:1px solid #9aa1a9;border-radius:4px;padding:0 12px;font-size:16px"></label>
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500">Email<input required="" type="email" autocomplete="email" style="height:46px;border:1px solid #9aa1a9;border-radius:4px;padding:0 12px;font-size:16px"></label>
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500">Town or RM<input required="" autocomplete="address-level2" style="height:46px;border:1px solid #9aa1a9;border-radius:4px;padding:0 12px;font-size:16px"></label>
+              </div>
+              <button type="submit" style="min-height:54px;background:#FFDD00;color:#000;border:0;border-radius:4px;font-weight:700;font-size:17px">Get my free ag quote</button>
+              <span style="font-size:13px;color:#5a6067">An expert will call you within 1–2 business days. Want to add doors, siding and more? <a href="{{ agFormUrl }}">Use the detailed form</a>.</span>
+            </form>
+          </sc-if>
+          <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="background:#005BAA;color:#fff;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:6px">
+              <strong style="font-size:18px;color:#FFDD00">Thanks! Your request is in.</strong>
+              <span style="line-height:1.5">We've got your {{ sentSummary }}. One of our experts will call you to go over the details. Can't wait? <a href="tel:+13069334950" style="color:#FFDD00;font-weight:700">Call 306-933-4950</a></span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { menuOpen: false, showSticky: false, sent: false, dept: 'all', project: 'garage', gSize: 0, gLevel: 0, aType: 0, cSize: 0, faq: 0, subscribed: false };
+  }
+  componentDidMount() {
+    this.onScroll = (e) => {
+      const t = e && e.target && e.target !== document && e.target.scrollTop != null ? e.target.scrollTop : 0;
+      const y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, t);
+      const show = y > 480;
+      if (show !== this.state.showSticky) this.setState({ showSticky: show });
+    };
+    window.addEventListener('scroll', this.onScroll, true);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll, true);
+  }
+  tab(on) {
+    return on
+      ? 'min-height:56px;padding:0 12px;background:#fff;border:0;border-bottom:4px solid #FFDD00;margin-bottom:-2px;color:#005BAA;font-weight:700;font-size:17px'
+      : 'min-height:56px;padding:0 12px;background:#fff;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;color:#5a6067;font-weight:500;font-size:17px';
+  }
+  chip(on) {
+    return on
+      ? 'min-height:44px;padding:0 16px;border-radius:4px;border:2px solid #005BAA;background:#005BAA;color:#fff;font-weight:600;font-size:15px'
+      : 'min-height:44px;padding:0 16px;border-radius:4px;border:2px solid #c7cdd4;background:#fff;color:#000;font-weight:500;font-size:15px';
+  }
+  linkify(text) {
+    const MAP = 'https://www.google.com/maps/search/?api=1&query=601+South+Railway+Street+West+Warman+SK';
+    const re = /(306-933-4950|1-800-667-4990|601 South Railway Street West(?:, Warman, SK S0K 4S0| in Warman)?)/g;
+    const out = []; let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) out.push({ t: text.slice(last, m.index), isText: true, isLink: false, href: '' });
+      const v = m[0];
+      const href = v.startsWith('306') ? 'tel:+13069334950' : v.startsWith('1-800') ? 'tel:+18006674990' : MAP;
+      out.push({ t: v, isText: false, isLink: true, href });
+      last = m.index + v.length;
+    }
+    if (last < text.length) out.push({ t: text.slice(last), isText: true, isLink: false, href: '' });
+    return out;
+  }
+  renderVals() {
+    const s = this.state;
+    const D = [['all','All'],['building','Building Materials'],['hardware','Hardware & Fasteners'],['tools','Tools'],['paint','Paint'],['plumbing','Plumbing & Heating'],['electrical','Electrical & Lighting']];
+    const P = [
+      ['2x4x8’ SPF stud','building','In stock'],
+      ['7/16” OSB sheathing, 4x8’','building','In stock'],
+      ['Exterior deck screws, #8 x 2-1/2”','hardware','In stock'],
+      ['Framing nails, 3-1/4”','hardware','Low stock'],
+      ['Cordless drill/driver kit','tools','In stock'],
+      ['Interior latex paint, 3.78 L (tinted in store)','paint','In stock'],
+      ['PEX pipe, 1/2” x 100’','plumbing','Special order'],
+      ['LED shop light, 4’','electrical','Low stock']
+    ];
+    const badge = (st) => {
+      const base = 'align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:3px;';
+      if (st === 'In stock') return base + 'background:#005BAA;color:#fff';
+      if (st === 'Low stock') return base + 'background:#FFDD00;color:#000';
+      return base + 'background:#fff;color:#000;border:1px solid #000';
+    };
+    const label = Object.fromEntries(D);
+    const shown = P.filter(p => s.dept === 'all' || p[1] === s.dept).slice(0, 4).map(p => ({
+      name: p[0], deptLabel: label[p[1]], status: p[2] === 'Special order' ? 'Special order' : p[2] + ' · [QTY]', badgeStyle: badge(p[2])
+    }));
+    const G = [['14x22',4475,6729.56,11942.56,26326.24],['14x24',4688,6969.44,12630.44,27633.66],['16x24',5112,7454.40,13883.40,29080.35],['18x24',5496,7872,15069,30813.13],['20x24',5790,8214,16179,32249.28],['22x24',6119,8257.40,16705.40,33820.28],['24x24',6378,8710.80,17926.80,35294.24],['24x26',6706,9233.20,null,null],['26x28',7379,10327.40,null,null],['30x30',8675,12320,null,null]];
+    const L = ['Materials only','Materials + labour','+ Concrete pad','Complete package'];
+    const money = (n) => n == null ? 'Call for pricing' : 'From $' + n.toLocaleString('en-CA', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    const g = G[s.gSize];
+    const A = [
+      ['Cattle shelter','6x6 pressure-treated posts, Galvalume metal roof and walls in your colour, and a 4’ rough manure plank. Standard or custom sizes.'],
+      ['Hay shelter','6x6 pressure-treated posts at 8’ on centre. No concrete slab or footing needed. Standard or custom sizes.'],
+      ['Riding arena','Built to the same spec as our wood post farm buildings. Custom designs on request.'],
+      ['Farm building','Wood post or straight wall, in standard or custom sizes, finished in Galvalume metal.']
+    ];
+    const C = [['30x36',14750],['30x60',22850],['30x72',26750],['30x96',34899]];
+    const isCattle = s.aType === 0;
+    const FAQ = [
+      ['Can I buy products on this website?', 'Not yet. Online ordering is coming soon. For now, use our catalogue to check what’s in stock, then call 306-933-4950 or visit us at 601 South Railway Street West in Warman to buy. We can set items aside for you.'],
+      ['How accurate is the in-stock information?', '[CONFIRM: how often stock levels sync from the store system, e.g. every hour.] If you’re making a special trip, give us a quick call to confirm.'],
+      ['How much does a garage package cost?', 'Our garage packages start at $4,475 for materials for a 14x22’ garage. Materials and labour start at $6,729.56, and a complete package with concrete, siding, overhead door with opener, eavestroughs and a 60-amp electrical package starts at $26,326.24. Prices are subject to delivery charges, taxes and build location.'],
+      ['What’s included in a standard garage package?', '2x4 studs at 24” on centre with a treated bottom plate, 7/16” OSB roof sheathing, structural wood fibre wall board, 30-year asphalt shingles, CSA-approved engineered trusses, one insulated steel walk-in door, one 48x36” PVC dual-glazed window, and metal-clad overhead door jambs.'],
+      ['Do I need a permit for my garage?', 'Yes, in most cases. The customer is responsible for getting permits from their city or rural municipality, and our team can guide you through the process.'],
+      ['What warranty comes with a garage package?', 'We provide a 1-year labour warranty. Materials are covered by the manufacturer’s warranty. There is no warranty on concrete.'],
+      ['What agricultural buildings do you offer?', 'Cattle shelters, hay shelters, riding arenas, and wood post or straight wall farm buildings, in standard or custom sizes. Cattle shelters start at $14,750 for a 30x36’ building, materials and labour.'],
+      ['Do you deliver and install?', 'Yes. We offer delivery (conditions apply), curbside pickup, and installation by professional contractors for customers who’d rather not do the work themselves.'],
+      ['Where are you located and what are your hours?', 'We’re at 601 South Railway Street West, Warman, SK S0K 4S0, north of Saskatoon. Winter hours (from Nov 1) are Monday to Friday 8 am to 6 pm and Saturday 8 am to 5 pm. Summer hours (from Apr 1) are Monday to Friday 7 am to 6 pm and Saturday 8 am to 5 pm. Closed Sundays and holidays.']
+    ];
+    return {
+      noSubmit: (e) => e.preventDefault(),
+      menuOpen: s.menuOpen, menuExpanded: String(s.menuOpen),
+      toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      showSticky: s.showSticky,
+      notSent: !s.sent, sent: s.sent,
+      sendQuote: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      sentSummary: s.project === 'garage' ? 'request for a ' + g[0] + '\u2019 garage (' + L[s.gLevel].toLowerCase() + ')' : 'request for a ' + (isCattle ? C[s.cSize][0] + '\u2019 cattle shelter' : A[s.aType][0].toLowerCase()),
+      garageFormUrl: 'https://www.warmanhomecentre.com/garage-package-quote/?size=' + g[0] + '&level=' + encodeURIComponent(L[s.gLevel]),
+      agFormUrl: 'https://www.warmanhomecentre.com/request-a-quote/?type=' + encodeURIComponent(A[s.aType][0]),
+      depts: D.map(([id, lb]) => ({ label: lb, pressed: String(s.dept === id), style: this.chip(s.dept === id), pick: () => this.setState({ dept: id }) })),
+      shown,
+      isGarage: String(s.project === 'garage'), isAg: String(s.project === 'ag'),
+      garagePanel: s.project === 'garage' ? 'display:block' : 'display:none',
+      agPanel: s.project === 'ag' ? 'display:block' : 'display:none',
+      cattlePanel: isCattle ? 'display:block' : 'display:none',
+      garageTab: this.tab(s.project === 'garage'),
+      agTab: this.tab(s.project === 'ag'),
+      pickGarage: () => this.setState({ project: 'garage', sent: false }),
+      heroGarage: () => this.setState({ project: 'garage', sent: false }),
+      heroAg: () => this.setState({ project: 'ag', sent: false }),
+      pickAg: () => this.setState({ project: 'ag', sent: false }),
+      gSizes: G.map((r, i) => ({ label: r[0] + '’', pressed: String(s.gSize === i), style: this.chip(s.gSize === i), pick: () => this.setState({ gSize: i }) })),
+      gLevels: L.map((lb, i) => ({ label: lb, pressed: String(s.gLevel === i), style: this.chip(s.gLevel === i), pick: () => this.setState({ gLevel: i }) })),
+      gSummary: g[0] + '’ garage · ' + L[s.gLevel],
+      gPrice: money(g[s.gLevel + 1]),
+      aTypes: A.map((r, i) => ({ label: r[0], pressed: String(s.aType === i), style: this.chip(s.aType === i), pick: () => this.setState({ aType: i }) })),
+      isCattle,
+      cSizes: C.map((r, i) => ({ label: r[0] + '’', pressed: String(s.cSize === i), style: this.chip(s.cSize === i), pick: () => this.setState({ cSize: i }) })),
+      aBlurb: A[s.aType][1],
+      aSummary: isCattle ? C[s.cSize][0] + '’ cattle shelter' : A[s.aType][0],
+      aPrice: isCattle ? money(C[s.cSize][1]) : 'Custom quote',
+      faqs: FAQ.map((f, i) => ({ q: f[0], parts: this.linkify(f[1]), open: s.faq === i, expanded: String(s.faq === i), icon: s.faq === i ? '−' : '+', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
+      notSubscribed: !s.subscribed, subscribed: s.subscribed,
+      subscribe: (e) => { e.preventDefault(); this.setState({ subscribed: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

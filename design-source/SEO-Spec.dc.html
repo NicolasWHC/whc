@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Homepage SEO and schema spec</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005BAA}a:hover{color:#003f78}
+</style>
+</helmet>
+<div style="width:1000px;box-sizing:border-box;padding:48px;display:flex;flex-direction:column;gap:20px;background:#fff;font-family:'Poppins',sans-serif;color:#000">
+<div style="background:#005BAA;color:#fff;padding:28px 32px;border-radius:6px;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);display:flex;flex-direction:column;gap:6px">
+<span style="color:#FFDD00;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px">For your web developer</span>
+<h1 style="font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:36px;margin:0;text-transform:uppercase">Homepage SEO, AEO, GEO &amp; E-E-A-T spec</h1>
+</div>
+<section style="border:1px solid #dfe3e8;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:26px;color:#005BAA;text-transform:uppercase;margin:0">1. Head tags</h2><pre style="margin:0;background:#000;color:#FFDD00;padding:18px;border-radius:6px;font-size:12px;line-height:1.5;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace">&lt;title&gt;Warman Home Centre | Building Supplies, Garage Packages &amp; Farm Buildings near Saskatoon&lt;/title&gt;
+&lt;meta name="description" content="Locally owned since 1984 in Warman, SK. Check what's in stock, price a garage package or ag building, and talk to our experts. Call 306-933-4950."&gt;
+&lt;link rel="canonical" href="https://www.warmanhomecentre.com/"&gt;
+&lt;meta property="og:title" content="Warman Home Centre: Dream. Build. Renovate."&gt;
+&lt;meta property="og:image" content="https://www.warmanhomecentre.com/[STOREFRONT-PHOTO].jpg"&gt;
+&lt;html lang="en-CA"&gt;</pre>
+<p style="margin:0;font-size:14px;color:#5a6067">Title is about 85 characters; Google may trim after ~60. Primary keywords first: building supplies, garage packages, farm buildings, Warman, Saskatoon.</p></section>
+<section style="border:1px solid #dfe3e8;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:26px;color:#005BAA;text-transform:uppercase;margin:0">2. Heading outline (one H1)</h2><ul style="margin:0;padding-left:20px;line-height:1.7;font-size:15px;color:#33383d">
+<li><strong>H1</strong> Building supplies, garage packages &amp; farm buildings near Saskatoon</li>
+<li><strong>H2</strong> What are you building? → H3 The Hardware Store · Garage Packages · Agricultural Buildings</li>
+<li><strong>H2</strong> Is it in stock? Check before you drive. → H3 per product card</li>
+<li><strong>H2</strong> See a starting price in 30 seconds (Garage &amp; Ag planner)</li>
+<li><strong>H2</strong> Your neighbours in the trade since 1984 (About / experts)</li>
+<li><strong>H2</strong> Services that save you a trip · Not sure what you need? Ask a pro.</li>
+<li><strong>H2</strong> Frequently asked questions → H3 per question</li>
+<li><strong>H2</strong> Get the monthly flyer first</li></ul></section>
+<section style="border:1px solid #dfe3e8;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:26px;color:#005BAA;text-transform:uppercase;margin:0">3. Structured data (homepage, JSON-LD)</h2><p style="margin:0;font-size:14px;color:#5a6067">Paste inside &lt;script type="application/ld+json"&gt;. Fill [brackets]. FAQ answers must match the visible page text word for word.</p><pre style="margin:0;background:#000;color:#FFDD00;padding:18px;border-radius:6px;font-size:12px;line-height:1.5;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "HardwareStore",
+        "HomeAndConstructionBusiness"
+      ],
+      "@id": "https://www.warmanhomecentre.com/#store",
+      "name": "Warman Home Centre",
+      "url": "https://www.warmanhomecentre.com/",
+      "logo": "https://www.warmanhomecentre.com/[LOGO-PATH].png",
+      "image": "https://www.warmanhomecentre.com/[STOREFRONT-PHOTO].jpg",
+      "foundingDate": "1984",
+      "telephone": "+1-306-933-4950",
+      "email": "info@warmanhc.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "601 South Railway Street West",
+        "postOfficeBoxNumber": "1000",
+        "addressLocality": "Warman",
+        "addressRegion": "SK",
+        "postalCode": "S0K 4S0",
+        "addressCountry": "CA"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "[LAT]",
+        "longitude": "[LNG]"
+      },
+      "areaServed": [
+        "Warman",
+        "Saskatoon",
+        "[ADD TOWNS YOU SERVE]"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "08:00",
+          "closes": "18:00",
+          "validFrom": "2026-11-01",
+          "validThrough": "2027-03-31"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/warmanhc/",
+        "https://www.instagram.com/warmanhomecentre/",
+        "https://www.youtube.com/channel/UC_qg8OrZhczOMfk6ew1pvqw"
+      ],
+      "department": [
+        {
+          "@type": "HardwareStore",
+          "name": "The Hardware Store at Warman Home Centre"
+        },
+        {
+          "@type": "HomeAndConstructionBusiness",
+          "name": "Warman Home Centre Garage Packages",
+          "url": "https://www.warmanhomecentre.com/garage-packages/"
+        },
+        {
+          "@type": "HomeAndConstructionBusiness",
+          "name": "Warman Home Centre Agricultural Buildings",
+          "url": "https://www.warmanhomecentre.com/agriculture-builds-shelters/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.warmanhomecentre.com/#website",
+      "url": "https://www.warmanhomecentre.com/",
+      "name": "Warman Home Centre",
+      "publisher": {
+        "@id": "https://www.warmanhomecentre.com/#store"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.warmanhomecentre.com/catalogue?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I buy products on the Warman Home Centre website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. Online ordering is coming soon. Check stock in the online catalogue, then call 306-933-4950 or visit the store in Warman, SK."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a garage package cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garage packages start at $4,475 for materials for a 14x22 ft garage, plus delivery and taxes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "... one entry per FAQ shown on the page, word for word",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "..."
+          }
+        }
+      ]
+    }
+  ]
+}</pre></section>
+<section style="border:1px solid #dfe3e8;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:26px;color:#005BAA;text-transform:uppercase;margin:0">4. Product schema (each catalogue item page)</h2><p style="margin:0;font-size:14px;color:#5a6067">Generate from the inventory feed. Map stock to schema: In stock → InStock, Low stock → LimitedAvailability, Special order → BackOrder or PreOrder. No "Add to cart" until e-commerce goes live.</p><pre style="margin:0;background:#000;color:#FFDD00;padding:18px;border-radius:6px;font-size:12px;line-height:1.5;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace">{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "2x4x8 ft SPF stud",
+  "sku": "[SKU]",
+  "brand": "[BRAND]",
+  "image": "[IMAGE URL]",
+  "offers": {
+    "@type": "Offer",
+    "price": "[PRICE]",
+    "priceCurrency": "CAD",
+    "availability": "https://schema.org/InStock",
+    "availableAtOrFrom": {
+      "@id": "https://www.warmanhomecentre.com/#store"
+    },
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}</pre></section>
+<section style="border:1px solid #dfe3e8;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:26px;color:#005BAA;text-transform:uppercase;margin:0">5. AEO &amp; GEO (AI answers and assistants)</h2><ul style="margin:0;padding-left:20px;line-height:1.7;font-size:15px;color:#33383d">
+<li>Answer-first copy: each FAQ answer opens with a direct one-sentence answer, then detail.</li>
+<li>State facts plainly and consistently everywhere: name, address, phone, hours, "since 1984", starting prices. AI tools quote what is clear and repeated.</li>
+<li>Keep NAP identical on Google Business Profile, Facebook, Castle Building Centres locator and this site.</li>
+<li>Give each department its own page with its own FAQ: /garage-packages/, /agriculture-builds-shelters/, /catalogue/.</li>
+<li>Publish the garage price table as a real HTML &lt;table&gt;, not an image, so it can be read and cited.</li>
+<li>Add "Last updated [date]" to pricing and stock pages.</li></ul></section>
+<section style="border:1px solid #dfe3e8;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:26px;color:#005BAA;text-transform:uppercase;margin:0">6. E-E-A-T checklist</h2><ul style="margin:0;padding-left:20px;line-height:1.7;font-size:15px;color:#33383d">
+<li><strong>Experience:</strong> real photos of your yard, staff, trucks and finished garages/ag buildings (with customer permission).</li>
+<li><strong>Expertise:</strong> named staff with role and years of experience; byline DIY Centre articles with the expert's name.</li>
+<li><strong>Authority:</strong> Castle Building Centres partner badge, CSA-approved trusses, community involvement (car show, sponsorships).</li>
+<li><strong>Trust:</strong> visible phone/address/hours, warranty terms, permit guidance, policies page, real Google reviews only.</li></ul></section>
+<section style="border:1px solid #dfe3e8;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:26px;color:#005BAA;text-transform:uppercase;margin:0">7. Lead funnel &amp; tracking</h2><ul style="margin:0;padding-left:20px;line-height:1.7;font-size:15px;color:#33383d">
+<li>Planner passes choices to the existing forms as URL parameters, e.g. /garage-package-quote/?size=20x24&amp;level=complete, so the form pre-fills width, length and "Please quote me".</li>
+<li>Shorten step 1 of the garage form to name, email, phone, town, size. Move doors/siding/shingles to an optional step 2. Fewer required fields, more leads.</li>
+<li>Add a dedicated Ag Building quote form (type, size, use, location, timeline) linked from the planner.</li>
+<li><strong>Latest flyer block:</strong> do not hard-code it. In WordPress, query the newest post in the flyers category (WP_Query with posts_per_page = 1, or /wp-json/wp/v2/posts?categories=[FLYER CATEGORY ID]&amp;per_page=1&amp;_embed) and output its featured image, title and permalink. Each new flyer post then updates the homepage automatically. Set the flyer cover as the post's featured image.</li>
+<li>Track as conversions: tel: clicks, quote form submits, planner interactions, newsletter sign-ups, catalogue searches.</li>
+<li>Newsletter: reuse the existing "email flyer list (max 1 per month)" list; add double opt-in for CASL consent.</li></ul></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":4600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

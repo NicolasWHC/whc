@@ -1,0 +1,21 @@
+name: Unpack website zip
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/unpack-zip.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o -q warman-home-centre-website.zip -d .
+          git rm -q warman-home-centre-website.zip .github/workflows/unpack-zip.yml
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Unpack website: 39 page previews, design source, docs"
+          git push
